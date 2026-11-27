@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "paths": {
+      "@wurqi/formula-engine": ["../../packages/formula-engine/dist"],
+      "@wurqi/shared": ["../../packages/shared/dist"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "**/*spec.ts", "**/*.test.ts"]
+}

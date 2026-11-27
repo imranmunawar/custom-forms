@@ -1,0 +1,26 @@
+{
+  "name": "wurqi-custom-forms",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @wurqi/formula-engine && npm run build -w @wurqi/shared && npm run build -w @wurqi/api && npm run build -w @wurqi/web",
+    "prepare:packages": "npm run build -w @wurqi/formula-engine && npm run build -w @wurqi/shared",
+    "dev:api": "npm run prepare:packages && npm run start:dev -w @wurqi/api",
+    "dev:web": "npm run prepare:packages && npm run dev -w @wurqi/web",
+    "dev:web:clean": "bash scripts/dev-web-clean.sh",
+    "dev:demo": "STORAGE_DRIVER=memory ALLOW_DEV_AUTH=true concurrently -n api,web -c blue,green \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:demo:clean": "bash scripts/dev-demo-clean.sh",
+    "test": "npm run test -w @wurqi/formula-engine && npm run test -w @wurqi/shared",
+    "test:api": "npm run test -w @wurqi/api",
+    "migration:run": "npm run migration:run -w @wurqi/api"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}
